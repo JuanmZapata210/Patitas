@@ -1,6 +1,6 @@
 # Patitas 
 
-Motor de gestión de historiales clínicos para la veterinaria **Patitas**, desarrollado en JavaScript (Node.js) con estructuras de datos implementadas desde cero.
+Motor de gestión clínica para la veterinaria **Patitas**, desarrollado en JavaScript (Node.js) con estructuras de datos implementadas desde cero: listas enlazadas, colas (FIFO) y pilas (LIFO).
 
 ---
 
@@ -9,14 +9,21 @@ Motor de gestión de historiales clínicos para la veterinaria **Patitas**, desa
 ```text
 patitas-motor/
 ├── src/
-│   ├── Nodo.js              # Clase Nodo (dato y referencia siguiente)
-│   ├── ListaEnlazada.js     # Lista simplemente enlazada con cabeza, cola y tamaño
-│   ├── RegistroClinico.js   # Índice de historiales (Map de mascota -> ListaEnlazada)
-│   └── reporte.js           # Reporte por consola con historiales, totales y vacunación
+│   ├── Nodo.js              # Unidad básica enlazada (dato y siguiente)
+│   ├── ListaEnlazada.js     # Historial clínico dinámico (cabeza, cola, tamaño)
+│   ├── RegistroClinico.js   # Índice de historiales por mascota (Map)
+│   ├── Cola.js              # Cola FIFO basada en nodos (O(1))
+│   ├── Recepcion.js         # Gestión de sala de espera con prioridad (urgencias y generales)
+│   ├── Pila.js              # Pila LIFO basada en nodos (O(1))
+│   ├── Editor.js            # Control de deshacer y rehacer sobre el registro clínico
+│   ├── reporte.js           # Reporte de historiales base (v0.1)
+│   └── simulacion.js        # Simulación integrada de la mañana del sábado (v0.2)
 ├── pruebas/
-│   ├── nodos.js             # Prueba de enlace y recorrido manual de nodos
-│   └── lista.js             # Pruebas de inserción, búsqueda, eliminación y casos borde
-├── bitacora.md              # Diagramas, casos borde y análisis de complejidad Big O
+│   ├── nodos.js             # Prueba manual de nodos
+│   ├── lista.js             # Pruebas de ListaEnlazada y casos borde
+│   ├── cola.js              # Pruebas FIFO y comparativa con Array.shift (100k)
+│   └── editor.js            # Prueba de secuencia de 8 pasos de deshacer/rehacer
+├── bitacora.md              # Diagramas, trazas, mediciones y tabla de estructuras
 └── README.md                # Documentación del proyecto
 ```
 
@@ -27,23 +34,18 @@ patitas-motor/
 Requisitos: **Node.js** (v18 o superior).
 
 ```bash
-# Ejecutar el reporte clínico completo (v0.1)
+# Ejecutar la simulación completa de la mañana (v0.2)
+node src/simulacion.js
+
+# Ejecutar el reporte de historiales base (v0.1)
 node src/reporte.js
 
-# Ejecutar pruebas de nodos manuales
+# Ejecutar pruebas unitarias por estructura
 node pruebas/nodos.js
-
-# Ejecutar pruebas de la ListaEnlazada y casos borde
 node pruebas/lista.js
+node pruebas/cola.js
+node pruebas/editor.js
 ```
-
----
-
-## Estructuras implementadas (v0.1)
-
-- **`Nodo`**: unidad básica que guarda una atención clínica y la referencia al siguiente nodo.
-- **`ListaEnlazada`**: administra la cadena con `cabeza`, `cola` y `tamanio`. Soporta inserción al inicio y al final en `O(1)`, recorrido con callbacks, búsqueda, inserción intermedia y eliminación controlada.
-- **`RegistroClinico`**: organiza una `ListaEnlazada` independiente por cada mascota usando un `Map`.
 
 ---
 

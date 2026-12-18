@@ -103,3 +103,12 @@ Se implementó `Pila` usando **nodos (`Nodo.js`)** con una referencia `tope`.
 | 6 | `rehacer` | `[A, B]` | `[agregar(B), agregar(A)]` | `[eliminar(A)]` |
 | 7 | `agregar C` | `[A, B, C]` | `[agregar(C), agregar(B), agregar(A)]` | `[]` *(se vacía)* |
 | 8 | `rehacer` | `[A, B, C]` | `[agregar(C), agregar(B), agregar(A)]` | `[]` *(sin efecto)* |
+
+## 8. Patitas v0.2: Tabla de estructuras del motor (MiniReto 8)
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales y complejidad |
+| :--- | :--- | :--- | :--- |
+| **`ListaEnlazada`** | Secuencial (dinámica) | Historial clínico cronológico de cada mascota | `agregarAlInicio` $O(1)$, `agregarAlFinal` $O(1)$, `buscar` $O(n)$, `insertarDespuesDe` $O(n)$, `eliminar` $O(n)$ |
+| **`Cola`** | **FIFO** (primero en entrar, primero en salir) | Sala de espera en `Recepcion` (cola de urgencias y cola de generales) | `encolar` $O(1)$, `desencolar` $O(1)$, `verFrente` $O(1)$, `estaVacia` $O(1)$ |
+| **`Pila`** | **LIFO** (último en entrar, primero en salir) | Sistema de `deshacer` y `rehacer` en `Editor` | `apilar` $O(1)$, `desapilar` $O(1)$, `verTope` $O(1)$, `estaVacia` $O(1)$ |
+| **`Map` (nativo)** | Clave–valor (hash) | Índice de historiales por mascota en `RegistroClinico` | `get` $O(1)$, `set` $O(1)$, `has` $O(1)$ |
