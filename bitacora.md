@@ -56,3 +56,13 @@ cabeza
 | **Acceder a la atención número $k$** | $O(n)$ | $O(1)$ | La lista debe recorrer nodo por nodo; el arreglo accede directo por índice `arr[k]`. |
 | **Buscar** | $O(n)$ | $O(n)$ | En ambos casos (sin orden) hay que revisar elemento por elemento en el peor caso. |
 | **Eliminar la primera** | $O(1)$ | $O(n)$ | La lista solo mueve `cabeza = cabeza.siguiente`; el arreglo debe desplazar todo hacia la izquierda (`shift`). |
+
+## 5. La sala de espera: Cola de turnos (MiniReto 5)
+
+### Diagrama de la cola (`frente` y `final`)
+**Después de encolar a Lola, Toby y Mía:**
+```text
+frente                                final
+  │                                     │
+  ▼                                     ▼
+[Lola] ──────► [Toby] ──────► [Mía] ──► null
