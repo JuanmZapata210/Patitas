@@ -85,3 +85,21 @@ frente                                final
 
 ### Comparación programa vs. cálculo manual
 El resultado de `node src/simulacion.js` coincide exactamente con el cálculo manual: ninguna mascota es atendida antes de llegar, Rocky (que llega justo a las 09:00 cuando sale Kira) pasa inmediatamente antes que Max, Simón y Nala por ser urgencia, y dentro de cada tipo se respeta el orden FIFO.
+
+## 7. Deshacer y rehacer: La pila (MiniReto 7)
+
+### Decisión de diseño: Nodos vs. Arreglo
+Se implementó `Pila` usando **nodos (`Nodo.js`)** con una referencia `tope`.
+- **Justificación**: todas las operaciones (`apilar`, `desapilar`, `verTope`, `estaVacia`, `tamanio`) son **$O(1)$ en el peor caso** (un arreglo con `push`/`pop` es $O(1)$ amortizado, pero puede requerir redimensionamiento interno). Además, reutiliza la clase `Nodo` ya construida en el motor.
+
+### Traza de los 8 pasos (tope a la izquierda)
+| Paso | Acción | Historial de Lola | Pila Deshacer (tope → fondo) | Pila Rehacer (tope → fondo) |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `agregar A` | `[A]` | `[agregar(A)]` | `[]` |
+| 2 | `agregar B` | `[A, B]` | `[agregar(B), agregar(A)]` | `[]` |
+| 3 | `eliminar A` | `[B]` | `[eliminar(A), agregar(B), agregar(A)]` | `[]` |
+| 4 | `deshacer` | `[B, A]` | `[agregar(B), agregar(A)]` | `[eliminar(A)]` |
+| 5 | `deshacer` | `[A]` | `[agregar(A)]` | `[agregar(B), eliminar(A)]` |
+| 6 | `rehacer` | `[A, B]` | `[agregar(B), agregar(A)]` | `[eliminar(A)]` |
+| 7 | `agregar C` | `[A, B, C]` | `[agregar(C), agregar(B), agregar(A)]` | `[]` *(se vacía)* |
+| 8 | `rehacer` | `[A, B, C]` | `[agregar(C), agregar(B), agregar(A)]` | `[]` *(sin efecto)* |
