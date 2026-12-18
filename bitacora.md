@@ -44,3 +44,15 @@ cabeza
    ```text
    Antes:   cabeza -> [A] -> [B] -> [C] -> null
    Después: cabeza --------> [B] -> [C] -> null
+
+   ## 4. Patitas v0.1: Lista enlazada vs. Arreglo (MiniReto 4)
+
+### Tabla comparativa de complejidad Big O
+
+| Operación | `ListaEnlazada` (con cabeza y cola) | Arreglo (`Array`) | Explicación |
+| :--- | :---: | :---: | :--- |
+| **Agregar al final** | $O(1)$ | $O(1)$ amortizado | La lista usa `this.cola`; el arreglo inserta al final (`push`). |
+| **Agregar al inicio** | $O(1)$ | $O(n)$ | La lista solo cambia `this.cabeza`; el arreglo debe desplazar todos los elementos (`unshift`). |
+| **Acceder a la atención número $k$** | $O(n)$ | $O(1)$ | La lista debe recorrer nodo por nodo; el arreglo accede directo por índice `arr[k]`. |
+| **Buscar** | $O(n)$ | $O(n)$ | En ambos casos (sin orden) hay que revisar elemento por elemento en el peor caso. |
+| **Eliminar la primera** | $O(1)$ | $O(n)$ | La lista solo mueve `cabeza = cabeza.siguiente`; el arreglo debe desplazar todo hacia la izquierda (`shift`). |
