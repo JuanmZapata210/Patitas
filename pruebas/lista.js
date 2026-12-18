@@ -39,3 +39,45 @@ verificar("5. Inicio en lista con 1 nodo", listaInicio);
 // 6. Agregar al inicio en lista con varios nodos
 listaInicio.agregarAlInicio("A (02/02)");
 verificar("6. Inicio en lista con varios nodos", listaInicio);
+console.log("\n================ MINI RETO 3: CASOS BORDE ================");
+
+// 1. Eliminar en lista vacía
+const lVacia = new ListaEnlazada();
+console.log("1. Eliminar en vacía (debe ser null):", lVacia.eliminar((x) => x === "A"));
+verificar("Estado lista vacía", lVacia);
+
+// 2. Eliminar el único nodo
+const lUnico = new ListaEnlazada();
+lUnico.agregarAlFinal("Único");
+console.log("2. Eliminar único nodo:", lUnico.eliminar((x) => x === "Único"));
+verificar("Estado tras eliminar único", lUnico);
+
+// 3. Eliminar la cabeza
+const lCabeza = new ListaEnlazada();
+lCabeza.agregarAlFinal("A");
+lCabeza.agregarAlFinal("B");
+lCabeza.agregarAlFinal("C");
+console.log("3. Eliminar cabeza:", lCabeza.eliminar((x) => x === "A"));
+verificar("Estado tras eliminar cabeza", lCabeza);
+
+// 4. Eliminar la cola
+const lCola = new ListaEnlazada();
+lCola.agregarAlFinal("A");
+lCola.agregarAlFinal("B");
+lCola.agregarAlFinal("C");
+console.log("4. Eliminar cola:", lCola.eliminar((x) => x === "C"));
+verificar("Estado tras eliminar cola", lCola);
+console.log("¿cola.siguiente === null?:", lCola.cola.siguiente === null);
+
+// 5. Eliminar algo que no existe
+console.log("5. Eliminar inexistente (debe ser null):", lCola.eliminar((x) => x === "Z"));
+verificar("Estado sin cambios", lCola);
+
+// 6. Insertar después de la cola
+console.log("6. Insertar después de la cola:", lCola.insertarDespuesDe((x) => x === "B", "D"));
+verificar("Estado tras insertar después de cola", lCola);
+console.log("¿Nueva cola es D?:", lCola.cola.dato === "D" && lCola.cola.siguiente === null);
+
+// Prueba rápida de buscar
+console.log("\nBuscar 'B':", lCola.buscar((x) => x === "B"));
+console.log("Buscar 'X' (no existe):", lCola.buscar((x) => x === "X"));

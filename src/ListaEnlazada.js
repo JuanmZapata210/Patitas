@@ -5,6 +5,7 @@ class ListaEnlazada {
     this.cabeza = null;
     this.cola = null;
     this.tamanio = 0;
+    
   }
 
   // Complejidad: O(1)
@@ -57,6 +58,76 @@ class ListaEnlazada {
   // Complejidad: O(1)
   obtenerTamanio() {
     return this.tamanio;
+  }
+  // Complejidad: O(n)
+  buscar(condicion) {
+    let actual = this.cabeza;
+    while (actual !== null) {
+      if (condicion(actual.dato)) {
+        return actual.dato;
+      }
+      actual = actual.siguiente;
+    }
+    return null;
+  }
+
+  // Complejidad: O(n)
+  insertarDespuesDe(condicion, dato) {
+    let actual = this.cabeza;
+    while (actual !== null) {
+      if (condicion(actual.dato)) {
+        const nuevo = new Nodo(dato);
+        nuevo.siguiente = actual.siguiente;
+        actual.siguiente = nuevo;
+
+        if (actual === this.cola) {
+          this.cola = nuevo;
+        }
+        this.tamanio++;
+        return true;
+      }
+      actual = actual.siguiente;
+    }
+    return false;
+  }
+
+  // Complejidad: O(n)
+  eliminar(condicion) {
+    if (this.estaVacia()) {
+      return null;
+    }
+
+    let anterior = null;
+    let actual = this.cabeza;
+
+    while (actual !== null) {
+      if (condicion(actual.dato)) {
+        const datoEliminado = actual.dato;
+
+        // Caso 1: Eliminar la cabeza
+        if (actual === this.cabeza) {
+          this.cabeza = actual.siguiente;
+          // Si era el único nodo, la cola también queda en null
+          if (this.cabeza === null) {
+            this.cola = null;
+          }
+        } else {
+          // Caso 2 y 3: Nodo intermedio o cola
+          anterior.siguiente = actual.siguiente;
+          if (actual === this.cola) {
+            this.cola = anterior;
+          }
+        }
+
+        this.tamanio--;
+        return datoEliminado;
+      }
+
+      anterior = actual;
+      actual = actual.siguiente;
+    }
+
+    return null;
   }
 }
 

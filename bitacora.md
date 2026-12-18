@@ -35,4 +35,12 @@ cabeza
 | `estaVacia()` | $O(1)$ | Solo compara `this.tamanio === 0`. |
 | `obtenerTamanio()` | $O(1)$ | Devuelve el atributo `this.tamanio`. |
 | `recorrer(callback)` | $O(n)$ | Visita los $n$ nodos uno por uno desde `cabeza`. |
-| `aArreglo()` | $O(n)$ | Recorre todos los nodos para copiarlos a un arreglo. |
+| `aArreglo()` | $O(n)$ | Recorre todos los nodos para copiarlos a un arreglo. 
+## 3. Corregir el historial sin romper la cadena (MiniReto 3)
+
+### Diagramas de los 3 casos de eliminación
+
+1. **Eliminar la cabeza (`A`):**
+   ```text
+   Antes:   cabeza -> [A] -> [B] -> [C] -> null
+   Después: cabeza --------> [B] -> [C] -> null
