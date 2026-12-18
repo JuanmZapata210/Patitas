@@ -5,7 +5,7 @@ class ListaEnlazada {
     this.cabeza = null;
     this.cola = null;
     this.tamanio = 0;
-    
+
   }
 
   // Complejidad: O(1)
@@ -128,6 +128,43 @@ class ListaEnlazada {
     }
 
     return null;
+  }
+  // --- MINI RETO 11: MÉTODOS RECURSIVOS ---
+
+  tamanioRecursivo() {
+    const contar = (nodo) => {
+      if (nodo === null) return 0;
+      return 1 + contar(nodo.siguiente);
+    };
+    return contar(this.cabeza);
+  }
+
+  costoTotalRecursivo() {
+    const sumar = (nodo) => {
+      if (nodo === null) return 0;
+      const costoActual = nodo.dato && typeof nodo.dato.costo === "number" ? nodo.dato.costo : 0;
+      return costoActual + sumar(nodo.siguiente);
+    };
+    return sumar(this.cabeza);
+  }
+
+  buscarRecursivo(condicion) {
+    const buscarNodo = (nodo) => {
+      if (nodo === null) return null;
+      if (condicion(nodo.dato)) return nodo.dato;
+      return buscarNodo(nodo.siguiente);
+    };
+    return buscarNodo(this.cabeza);
+  }
+
+  imprimirAlReves() {
+    const imprimir = (nodo) => {
+      if (nodo === null) return;
+      imprimir(nodo.siguiente); // Primero baja hasta el último nodo
+      const { fecha, motivo, veterinario, costo } = nodo.dato;
+      console.log(`   - [${fecha}] ${motivo} | ${veterinario} | $${costo.toLocaleString("es-CO")}`);
+    };
+    imprimir(this.cabeza);
   }
 }
 

@@ -161,3 +161,27 @@ Si `precioPaquete` aplicara `* 0.9` dentro de la recursión en lugar de hacerlo 
   - `Cirugías` vuelve a aplicar 10% a la suma: $(567.000 + 135.000) \times 0.9 = 702.000 \times 0.9 = \mathbf{\$631.800}$.
 
 **Por qué es incorrecto:** Se terminó aplicando un **19% de descuento** ($0.9 \times 0.9 = 0.81$) en lugar del 10% acordado. Por eso se separa `sumarPrecios(categoria)` (recursiva pura) de `precioPaquete(categoria)` (que multiplica por `0.9` una única vez).
+
+## 11. El historial, de forma recursiva (MiniReto 11)
+
+### ¿Por qué `imprimirAlReves()` funciona sin arreglos ni pilas explícitas?
+Porque la **pila de llamadas (Call Stack)** de JavaScript funciona exactamente como una pila LIFO. Al llamar primero a `imprimir(nodo.siguiente)` antes del `console.log`, cada nodo queda pausado en la pila de llamadas hasta llegar al caso base (`null`). Cuando la recursión empieza a devolverse, los marcos de ejecución se desapilan en orden inverso: primero se imprime el último nodo y al final la `cabeza`.
+
+### Desbordamiento con 100.000 nodos
+Al ejecutar `tamanioRecursivo()` sobre una lista de 100.000 atenciones, Node.js lanza:
+`RangeError: Maximum call stack size exceeded`
+
+**Causa:** Cada llamada recursiva apila un nuevo marco de ejecución en la pila de llamadas, consumiendo memoria **$O(n)$**. Con 100.000 nodos, se excede el límite máximo de la pila de llamadas de V8 (~10.000 a 15.000 llamadas anidadas), mientras que la versión iterativa usa memoria $O(1)$ y nunca se desborda.
+
+### Tabla comparativa: Iterativo vs. Recursivo
+
+| Operación | Iterativo (Tiempo) | Iterativo (Memoria) | Recursivo (Tiempo) | Recursivo (Memoria) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Tamaño** | $O(1)$ *(con atributo)* | $O(1)$ | $O(n)$ | $O(n)$ *(call stack)* |
+| **Costo total** | $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ *(call stack)* |
+| **Buscar** | $O(n)$ | $O(1)$ | $O(n)$ | $O(n)$ *(call stack)* |
+| **Imprimir al revés** | $O(n)$ *(requiere pila/arreglo)* | $O(n)$ | $O(n)$ | $O(n)$ *(call stack)* |
+
+### Decisión oficial para el motor Patitas
+- **`obtenerTamanio`, `recorrer`/`costoTotal` y `buscar`**: se dejan las **versiones iterativas** como oficiales. Tienen el mismo o mejor tiempo ($O(1)$ en tamaño), usan memoria constante $O(1)$ y jamás fallan por desbordamiento de pila en historiales largos.
+- **`imprimirAlReves`**: es útil para historiales cortos (pocas decenas de atenciones), pero si en producción se requiriera invertir historiales masivos, convendría usar nuestra clase `Pila` explícita en memoria heap para evitar el límite del call stack.
