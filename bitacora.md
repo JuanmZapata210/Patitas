@@ -142,3 +142,22 @@ Se implementó `Pila` usando **nodos (`Nodo.js`)** con una referencia `tope`.
    3. sale  contarServicios("Limpieza dental") -> retorna 1
    (en "Cirugías": total = 2 + 1 = 3)
 1. sale  contarServicios("Cirugías")           -> retorna 3
+
+## 10. Buscar en profundidad: rutas y paquetes (MiniReto 10)
+
+### Error común: aplicar el 10% de descuento en cada llamada recursiva
+Si `precioPaquete` aplicara `* 0.9` dentro de la recursión en lugar de hacerlo una sola vez al final, los servicios más profundos recibirían el descuento **múltiples veces** (una vez por cada nivel que suben).
+
+**Ejemplo numérico con "Cirugías":**
+- **Cálculo correcto** (descuento una sola vez al final):
+  - `Esterilización`: $280.000 + 350.000 = 630.000$
+  - `Limpieza dental`: $150.000$
+  - Total `Cirugías`: $630.000 + 150.000 = 780.000$
+  - Con 10% de descuento: $780.000 \times 0.9 = \mathbf{\$702.000}$.
+
+- **Cálculo incorrecto** (aplicando `* 0.9` en cada nivel):
+  - `Esterilización` devuelve: $630.000 \times 0.9 = 567.000$
+  - `Limpieza dental` devuelve: $150.000 \times 0.9 = 135.000$
+  - `Cirugías` vuelve a aplicar 10% a la suma: $(567.000 + 135.000) \times 0.9 = 702.000 \times 0.9 = \mathbf{\$631.800}$.
+
+**Por qué es incorrecto:** Se terminó aplicando un **19% de descuento** ($0.9 \times 0.9 = 0.81$) en lugar del 10% acordado. Por eso se separa `sumarPrecios(categoria)` (recursiva pura) de `precioPaquete(categoria)` (que multiplica por `0.9` una única vez).

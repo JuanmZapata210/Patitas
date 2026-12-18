@@ -89,10 +89,86 @@ function profundidad(categoria) {
   }
   return 1 + maxSub;
 }
+// --- MINI RETO 10 ---
+
+// 1. Buscar servicio por nombre (con retorno temprano)
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === nombre.toLowerCase()) {
+      return servicio;
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre);
+    if (encontrado !== null) {
+      return encontrado; // Retorno temprano: deja de recorrer apenas lo encuentra
+    }
+  }
+
+  return null;
+}
+
+// 2. Ruta completa hasta un servicio
+function rutaDeServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === nombre.toLowerCase()) {
+      return [categoria.nombre, servicio.nombre];
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const subRuta = rutaDeServicio(sub, nombre);
+    if (subRuta !== null) {
+      return [categoria.nombre, ...subRuta];
+    }
+  }
+
+  return null;
+}
+
+// 3. Suma recursiva auxiliar (sin descuento) + precioPaquete (10% una sola vez)
+function sumarPrecios(categoria) {
+  let total = 0;
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio;
+  }
+  for (const sub of categoria.subcategorias) {
+    total += sumarPrecios(sub);
+  }
+  return total;
+}
+
+function precioPaquete(categoria) {
+  const totalSinDescuento = sumarPrecios(categoria);
+  return totalSinDescuento * 0.9;
+}
+
+// 4. Todos los servicios con precio entre min y max (inclusive)
+function serviciosEnRango(categoria, min, max) {
+  let resultado = [];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultado.push(servicio);
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    resultado = resultado.concat(serviciosEnRango(sub, min, max));
+  }
+
+  return resultado;
+}
 
 module.exports = {
   catalogo,
   contarServicios,
   listarCatalogo,
   profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  sumarPrecios,
+  precioPaquete,
+  serviciosEnRango,
 };
