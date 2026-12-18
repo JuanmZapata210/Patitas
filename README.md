@@ -1,6 +1,6 @@
 # Patitas 
 
-Motor de gestión clínica para la veterinaria **Patitas**, desarrollado en JavaScript (Node.js) con estructuras de datos implementadas desde cero: listas enlazadas, colas (FIFO) y pilas (LIFO).
+Motor de gestión clínica para la veterinaria **Patitas**, desarrollado en JavaScript (Node.js) con estructuras de datos y algoritmos recursivos implementados desde cero.
 
 ---
 
@@ -8,23 +8,24 @@ Motor de gestión clínica para la veterinaria **Patitas**, desarrollado en Java
 
 ```text
 patitas-motor/
+├── demo.js                        # Demostración completa en 5 secciones (v1.0)
 ├── src/
-│   ├── Nodo.js              # Unidad básica enlazada (dato y siguiente)
-│   ├── ListaEnlazada.js     # Historial clínico dinámico (cabeza, cola, tamaño)
-│   ├── RegistroClinico.js   # Índice de historiales por mascota (Map)
-│   ├── Cola.js              # Cola FIFO basada en nodos (O(1))
-│   ├── Recepcion.js         # Gestión de sala de espera con prioridad (urgencias y generales)
-│   ├── Pila.js              # Pila LIFO basada en nodos (O(1))
-│   ├── Editor.js            # Control de deshacer y rehacer sobre el registro clínico
-│   ├── reporte.js           # Reporte de historiales base (v0.1)
-│   └── simulacion.js        # Simulación integrada de la mañana del sábado (v0.2)
+│   ├── estructuras/
+│   │   ├── Nodo.js                # Unidad enlazada base (dato y siguiente)
+│   │   ├── ListaEnlazada.js       # Lista simplemente enlazada (cabeza, cola, tamaño)
+│   │   ├── Cola.js                # Cola FIFO basada en nodos
+│   │   └── Pila.js                # Pila LIFO basada en nodos
+│   ├── dominio/
+│   │   ├── RegistroClinico.js     # Índice de historiales por mascota (Map)
+│   │   ├── Recepcion.js           # Sala de espera con prioridad (urgencias y generales)
+│   │   ├── Editor.js              # Control de deshacer y rehacer sobre historiales
+│   │   └── catalogo.js            # Catálogo anidado y funciones recursivas
+│   ├── reporte.js                 # Reporte de historiales base
+│   └── simulacion.js              # Simulación de la mañana del sábado
 ├── pruebas/
-│   ├── nodos.js             # Prueba manual de nodos
-│   ├── lista.js             # Pruebas de ListaEnlazada y casos borde
-│   ├── cola.js              # Pruebas FIFO y comparativa con Array.shift (100k)
-│   └── editor.js            # Prueba de secuencia de 8 pasos de deshacer/rehacer
-├── bitacora.md              # Diagramas, trazas, mediciones y tabla de estructuras
-└── README.md                # Documentación del proyecto
+│   └── todo.js                    # Suite automatizada de pruebas (OK / FALLA)
+├── bitacora.md                    # Diagramas, trazas, mediciones y cierre de los 12 retos
+└── README.md                      # Documentación del producto
 ```
 
 ---
@@ -34,18 +35,24 @@ patitas-motor/
 Requisitos: **Node.js** (v18 o superior).
 
 ```bash
-# Ejecutar la simulación completa de la mañana (v0.2)
-node src/simulacion.js
+# Ejecutar la demostración oficial completa (5 secciones)
+node demo.js
 
-# Ejecutar el reporte de historiales base (v0.1)
-node src/reporte.js
-
-# Ejecutar pruebas unitarias por estructura
-node pruebas/nodos.js
-node pruebas/lista.js
-node pruebas/cola.js
-node pruebas/editor.js
+# Ejecutar la suite de pruebas automatizadas (OK / FALLA)
+node pruebas/todo.js
 ```
+
+---
+
+## Estructuras implementadas y complejidad Big O
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales | Complejidad |
+| :--- | :--- | :--- | :--- | :---: |
+| **`ListaEnlazada`** | Secuencial (nodos) | Historial clínico cronológico por mascota | `agregarAlInicio`, `agregarAlFinal` / `buscar`, `insertarDespuesDe`, `eliminar` | $O(1)$ / $O(n)$ |
+| **`Cola`** | **FIFO** | Sala de espera con prioridad en `Recepcion` | `encolar`, `desencolar`, `verFrente`, `estaVacia` | $O(1)$ |
+| **`Pila`** | **LIFO** | Historial de `deshacer` y `rehacer` en `Editor` | `apilar`, `desapilar`, `verTope`, `estaVacia` | $O(1)$ |
+| **`Map` (nativo)** | Clave–valor | Índice de mascotas en `RegistroClinico` | `get`, `set`, `has` | $O(1)$ |
+| **Árbol / JSON anidado** | Jerárquico (recursión) | Catálogo de servicios, rutas y paquetes | `contarServicios`, `buscarServicio`, `rutaDeServicio`, `precioPaquete` | $O(n)$ |
 
 ---
 

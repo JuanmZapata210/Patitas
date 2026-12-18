@@ -1,5 +1,5 @@
 const ListaEnlazada = require("../src/ListaEnlazada");
-const RegistroClinico = require("../src/RegistroClinico");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
 
 const registro = new RegistroClinico();
 
@@ -18,37 +18,37 @@ registro.registrarAtencion("Mía", { fecha: "25/02", motivo: "Control posquirúr
 console.log("=== VERIFICACIÓN: ITERATIVO VS RECURSIVO ===");
 
 for (const mascota of registro.obtenerMascotas()) {
-  const hist = registro.obtenerHistorial(mascota);
+    const hist = registro.obtenerHistorial(mascota);
 
-  // Costo iterativo para comparar
-  let costoIterativo = 0;
-  hist.recorrer((a) => (costoIterativo += a.costo));
+    // Costo iterativo para comparar
+    let costoIterativo = 0;
+    hist.recorrer((a) => (costoIterativo += a.costo));
 
-  const tamIter = hist.obtenerTamanio();
-  const tamRec = hist.tamanioRecursivo();
-  const costoRec = hist.costoTotalRecursivo();
-  const vacIter = hist.buscar((a) => a.motivo.toLowerCase().includes("vacunación"));
-  const vacRec = hist.buscarRecursivo((a) => a.motivo.toLowerCase().includes("vacunación"));
+    const tamIter = hist.obtenerTamanio();
+    const tamRec = hist.tamanioRecursivo();
+    const costoRec = hist.costoTotalRecursivo();
+    const vacIter = hist.buscar((a) => a.motivo.toLowerCase().includes("vacunación"));
+    const vacRec = hist.buscarRecursivo((a) => a.motivo.toLowerCase().includes("vacunación"));
 
-  console.log(`\n🐾 ${mascota}:`);
-  console.log(`   Tamaño -> Iter: ${tamIter} | Rec: ${tamRec} | ¿Iguales?: ${tamIter === tamRec}`);
-  console.log(`   Costo  -> Iter: $${costoIterativo} | Rec: $${costoRec} | ¿Iguales?: ${costoIterativo === costoRec}`);
-  console.log(`   Buscar -> ¿Iguales?: ${vacIter === vacRec}`);
-  console.log("   Historial al revés (más reciente a más antigua):");
-  hist.imprimirAlReves();
+    console.log(`\n🐾 ${mascota}:`);
+    console.log(`   Tamaño -> Iter: ${tamIter} | Rec: ${tamRec} | ¿Iguales?: ${tamIter === tamRec}`);
+    console.log(`   Costo  -> Iter: $${costoIterativo} | Rec: $${costoRec} | ¿Iguales?: ${costoIterativo === costoRec}`);
+    console.log(`   Buscar -> ¿Iguales?: ${vacIter === vacRec}`);
+    console.log("   Historial al revés (más reciente a más antigua):");
+    hist.imprimirAlReves();
 }
 
 // Prueba de desbordamiento con 100.000 atenciones
 console.log("\n=== PRUEBA DE DESBORDAMIENTO (100.000 ATENCIONES) ===");
 const listaGigante = new ListaEnlazada();
 for (let i = 1; i <= 100000; i++) {
-  listaGigante.agregarAlFinal({ fecha: "01/01", motivo: `Atención #${i}`, veterinario: "Dr. Gómez", costo: 10000 });
+    listaGigante.agregarAlFinal({ fecha: "01/01", motivo: `Atención #${i}`, veterinario: "Dr. Gómez", costo: 10000 });
 }
 
 console.log("Tamaño iterativo (O(1)):", listaGigante.obtenerTamanio());
 try {
-  console.log("Tamaño recursivo:", listaGigante.tamanioRecursivo());
+    console.log("Tamaño recursivo:", listaGigante.tamanioRecursivo());
 } catch (error) {
-  console.log("❌ Error capturado al ejecutar tamanioRecursivo():");
-  console.log(`   ${error.name}: ${error.message}`);
+    console.log("❌ Error capturado al ejecutar tamanioRecursivo():");
+    console.log(`   ${error.name}: ${error.message}`);
 }

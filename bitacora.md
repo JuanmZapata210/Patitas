@@ -185,3 +185,9 @@ Al ejecutar `tamanioRecursivo()` sobre una lista de 100.000 atenciones, Node.js 
 ### Decisión oficial para el motor Patitas
 - **`obtenerTamanio`, `recorrer`/`costoTotal` y `buscar`**: se dejan las **versiones iterativas** como oficiales. Tienen el mismo o mejor tiempo ($O(1)$ en tamaño), usan memoria constante $O(1)$ y jamás fallan por desbordamiento de pila en historiales largos.
 - **`imprimirAlReves`**: es útil para historiales cortos (pocas decenas de atenciones), pero si en producción se requiriera invertir historiales masivos, convendría usar nuestra clase `Pila` explícita en memoria heap para evitar el límite del call stack.
+
+## 12. Cierre de la semana: Resumen Patitas v1.0 (MiniReto 12)
+
+- **MiniRetos 1–4 (v0.1 — Listas enlazadas):** Se creó `Nodo` y `ListaEnlazada` con `cabeza`, `cola` y `tamanio` para administrar historiales clínicos con inserciones $O(1)$ al inicio/final y correcciones seguras (`buscar`, `insertarDespuesDe`, `eliminar`), integrados en `RegistroClinico` con un `Map`.
+- **MiniRetos 5–8 (v0.2 — Colas y Pilas):** Se reutilizó `Nodo` para construir `Cola` (FIFO $O(1)$, evitando el $O(n)$ de `Array.shift()`) para la sala de espera con prioridad (`Recepcion`), y `Pila` (LIFO $O(1)$) para el sistema de `deshacer`/`rehacer` (`Editor`), integrados en la simulación de la mañana del sábado.
+- **MiniRetos 9–12 (v1.0 — Recursión e integración):** Se resolvieron recorridos, búsquedas con retorno temprano, rutas y paquetes con descuento en un catálogo anidado mediante recursión. Se analizaron las operaciones recursivas en `ListaEnlazada` (confirmando el desbordamiento de pila a 100.000 nodos y dejando las iterativas como oficiales). Finalmente se reorganizó `src/` en `estructuras/` y `dominio/`, se creó `demo.js` y la suite `pruebas/todo.js`.

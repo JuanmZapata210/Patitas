@@ -1,13 +1,13 @@
 const {
-  catalogo,
-  contarServicios,
-  listarCatalogo,
-  profundidad,
-  buscarServicio,
-  rutaDeServicio,
-  precioPaquete,
-  serviciosEnRango,
-} = require("../src/catalogo");
+    catalogo,
+    contarServicios,
+    listarCatalogo,
+    profundidad,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    serviciosEnRango,
+} = require("../src/dominio/catalogo");
 
 console.log("=== MINI RETO 9: CATÁLOGO ORIGINAL ===");
 listarCatalogo(catalogo);
@@ -39,9 +39,9 @@ console.table(enRango);
 // --- Prueba dinámica del MiniReto 9 (Oftalmología) ---
 const especializada = catalogo.subcategorias[0].subcategorias[0];
 especializada.subcategorias.push({
-  nombre: "Oftalmología",
-  servicios: [{ nombre: "Examen ocular", precio: 95000 }],
-  subcategorias: [],
+    nombre: "Oftalmología",
+    servicios: [{ nombre: "Examen ocular", precio: 95000 }],
+    subcategorias: [],
 });
 
 console.log("\n=== CATÁLOGO CON SUBCATEGORÍA NUEVA (OFTALMOLOGÍA) ===");

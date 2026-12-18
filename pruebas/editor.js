@@ -1,5 +1,5 @@
-const RegistroClinico = require("../src/RegistroClinico");
-const Editor = require("../src/Editor");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
+const Editor = require("../src/dominio/Editor");
 
 const registro = new RegistroClinico();
 const editor = new Editor(registro);
@@ -10,15 +10,15 @@ const B = { fecha: "02/06", motivo: "Atención B", costo: 60000 };
 const C = { fecha: "03/06", motivo: "Atención C", costo: 70000 };
 
 function mostrarEstado(paso) {
-  const hist = registro.obtenerHistorial(MASCOTA);
-  const motivos = hist ? hist.aArreglo().map((x) => x.motivo) : [];
-  const deshacer = editor.pilaDeshacer.aArreglo().map((a) => `${a.tipo}(${a.atencion.motivo})`);
-  const rehacer = editor.pilaRehacer.aArreglo().map((a) => `${a.tipo}(${a.atencion.motivo})`);
+    const hist = registro.obtenerHistorial(MASCOTA);
+    const motivos = hist ? hist.aArreglo().map((x) => x.motivo) : [];
+    const deshacer = editor.pilaDeshacer.aArreglo().map((a) => `${a.tipo}(${a.atencion.motivo})`);
+    const rehacer = editor.pilaRehacer.aArreglo().map((a) => `${a.tipo}(${a.atencion.motivo})`);
 
-  console.log(`\n--- ${paso} ---`);
-  console.log("Historial     :", motivos);
-  console.log("Pila Deshacer :", deshacer);
-  console.log("Pila Rehacer  :", rehacer);
+    console.log(`\n--- ${paso} ---`);
+    console.log("Historial     :", motivos);
+    console.log("Pila Deshacer :", deshacer);
+    console.log("Pila Rehacer  :", rehacer);
 }
 
 console.log("=== PRUEBA DE EDITOR (DESHACER / REHACER) ===");
