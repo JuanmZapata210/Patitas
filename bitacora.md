@@ -66,3 +66,22 @@ frente                                final
   │                                     │
   ▼                                     ▼
 [Lola] ──────► [Toby] ──────► [Mía] ──► null
+
+## 6. Urgencias primero: Simulación con dos colas (MiniReto 6)
+
+### Cálculo manual previo (cada atención dura 20 min)
+| Orden | Mascota | Tipo | Llegada | Inicio atención | Fin atención | Espera (min) |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| 1 | Toby | General | 08:00 | 08:00 | 08:20 | 0 |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 08:40 | 10 |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 09:00 | 15 |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 09:20 | 0 |
+| 5 | Max | General | 08:05 | 09:20 | 09:40 | 75 |
+| 6 | Simón | General | 08:20 | 09:40 | 10:00 | 80 |
+| 7 | Nala | General | 08:40 | 10:00 | 10:20 | 80 |
+
+- **Promedio Urgencias**: $(10 + 15 + 0) / 3 = \mathbf{8.33\text{ min}}$.
+- **Promedio Generales**: $(0 + 75 + 80 + 80) / 4 = \mathbf{58.75\text{ min}}$.
+
+### Comparación programa vs. cálculo manual
+El resultado de `node src/simulacion.js` coincide exactamente con el cálculo manual: ninguna mascota es atendida antes de llegar, Rocky (que llega justo a las 09:00 cuando sale Kira) pasa inmediatamente antes que Max, Simón y Nala por ser urgencia, y dentro de cada tipo se respeta el orden FIFO.
