@@ -112,3 +112,33 @@ Se implementó `Pila` usando **nodos (`Nodo.js`)** con una referencia `tope`.
 | **`Cola`** | **FIFO** (primero en entrar, primero en salir) | Sala de espera en `Recepcion` (cola de urgencias y cola de generales) | `encolar` $O(1)$, `desencolar` $O(1)$, `verFrente` $O(1)$, `estaVacia` $O(1)$ |
 | **`Pila`** | **LIFO** (último en entrar, primero en salir) | Sistema de `deshacer` y `rehacer` en `Editor` | `apilar` $O(1)$, `desapilar` $O(1)$, `verTope` $O(1)$, `estaVacia` $O(1)$ |
 | **`Map` (nativo)** | Clave–valor (hash) | Índice de historiales por mascota en `RegistroClinico` | `get` $O(1)$, `set` $O(1)$, `has` $O(1)$ |
+
+## 9. El catálogo de servicios anidado (MiniReto 9)
+
+### Diseño recursivo de las funciones
+
+1. **`contarServicios(categoria)`**
+   - **Caso base** *(implícito)*: la categoría no tiene subcategorías (`subcategorias.length === 0`), no entra al `for...of` y devuelve `categoria.servicios.length`.
+   - **Reducción**: llamar a `contarServicios(sub)` por cada subcategoría (un subárbol más pequeño).
+   - **Combinación**: sumar `categoria.servicios.length` con lo que devuelve cada llamada recursiva.
+
+2. **`listarCatalogo(categoria, nivel)`**
+   - **Caso base** *(implícito)*: `subcategorias` está vacío, imprime la categoría y sus servicios, y termina.
+   - **Reducción**: llamar a `listarCatalogo(sub, nivel + 1)` por cada subcategoría.
+   - **Combinación**: la impresión en orden preorden con sangría `"  ".repeat(nivel)` construye la jerarquía visual.
+
+3. **`profundidad(categoria)`**
+   - **Caso base**: si `categoria.subcategorias.length === 0`, devuelve `1` (solo este nivel).
+   - **Reducción**: calcular `profundidad(sub)` para cada subcategoría.
+   - **Combinación**: devolver `1 + Math.max(...)` de las profundidades de las subcategorías.
+
+### Traza de la pila de llamadas: `contarServicios(Cirugías)`
+```text
+1. entra contarServicios("Cirugías")           -> total = 0
+   2. entra contarServicios("Esterilización")  -> total = 2 (sin subcategorías)
+   2. sale  contarServicios("Esterilización")  -> retorna 2
+   (en "Cirugías": total = 0 + 2 = 2)
+   3. entra contarServicios("Limpieza dental") -> total = 1 (sin subcategorías)
+   3. sale  contarServicios("Limpieza dental") -> retorna 1
+   (en "Cirugías": total = 2 + 1 = 3)
+1. sale  contarServicios("Cirugías")           -> retorna 3
